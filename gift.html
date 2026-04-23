@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Gift 🎁</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+}
+
+.container {
+  margin-top: 80px;
+}
+
+/* Gift Grid */
+.gift-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.gift-img {
+  width: 150px;
+  cursor: pointer;
+  transition: transform 0.3s;
+  border-radius: 10px;
+}
+
+.gift-img:hover {
+  transform: scale(1.1);
+}
+
+/* Message */
+.message {
+  display: none;
+  margin-top: 30px;
+  font-size: 22px;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>🎁 Choose Your Gift</h1>
+
+  <div class="gift-container">
+    <img src="gift1.png" class="gift-img" onclick="showGiftMessage(1)">
+    <img src="gift2.png" class="gift-img" onclick="showGiftMessage(2)">
+    <img src="gift3.png" class="gift-img" onclick="showGiftMessage(3)">
+  </div>
+
+  <div id="giftMessage" class="message"></div>
+</div>
+
+<script>
+function showGiftMessage(num) {
+  const message = document.getElementById("giftMessage");
+
+  let text = "";
+  if (num === 1) text = "🎉 Surprise Gift is on the way!";
+  if (num === 2) text = "💖 A special gift is coming soon!";
+  if (num === 3) text = "🚚 Your amazing gift is on the way!";
+
+  message.innerHTML = text;
+  message.style.display = "block";
+}
+</script>
+
+</body>
+</html>
